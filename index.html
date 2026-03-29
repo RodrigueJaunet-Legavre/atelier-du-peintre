@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>L'Atelier du Peintre — Encadreur d'art à Paris</title>
+  <meta name="description" content="Encadrement sur-mesure, restauration de cadres anciens et conseil en décoration. Maître encadreur dans le Marais, Paris 3e." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('images/hero.jpg');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    .hero__bg.loaded { transform: scale(1); }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(44,24,16,0.78) 0%,
+        rgba(92,61,30,0.45) 60%,
+        rgba(92,61,30,0.15) 100%
+      );
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      padding-top: 72px;
+    }
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--or-clair);
+      margin-bottom: 28px;
+    }
+    .hero__eyebrow::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--or-clair);
+    }
+    .hero h1 {
+      color: var(--creme);
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+    .hero h1 em { color: var(--or-clair); }
+    .hero__sub {
+      font-size: 1.05rem;
+      color: rgba(245,240,230,0.75);
+      font-weight: 300;
+      margin-bottom: 44px;
+      max-width: 500px;
+      line-height: 1.8;
+    }
+    .hero__cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero__scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(245,240,230,0.5);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      z-index: 2;
+      animation: scrollBounce 2s ease infinite;
+    }
+    .hero__scroll svg { color: var(--or-clair); }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── INTRO ── */
+    .intro__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .intro__img {
+      position: relative;
+    }
+    .intro__img img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+    .intro__img-frame {
+      position: absolute;
+      top: -16px; left: -16px;
+      right: 16px; bottom: 16px;
+      border: 1px solid var(--or);
+      border-radius: var(--radius);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .intro__img { z-index: 1; }
+    .intro__text { padding-left: 20px; }
+    .intro__text h2 { margin-bottom: 24px; }
+    .intro__text p { margin-bottom: 20px; font-size: 1.0rem; }
+    .intro__detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .intro__detail-item strong {
+      display: block;
+      font-family: var(--font-titre);
+      font-size: 2.2rem;
+      color: var(--or);
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .intro__detail-item span {
+      font-size: 0.82rem;
+      color: var(--texte-3);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ── GALERIE APERÇU ── */
+    .galerie-apercu__grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+    .galerie-apercu__item {
+      position: relative;
+      overflow: hidden;
+      height: 360px;
+      cursor: pointer;
+    }
+    .galerie-apercu__item:first-child {
+      grid-row: span 2;
+      height: 100%;
+    }
+    .galerie-apercu__item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .galerie-apercu__item:hover img { transform: scale(1.06); }
+    .galerie-apercu__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,24,16,0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+    .galerie-apercu__item:hover .galerie-apercu__overlay { opacity: 1; }
+    .galerie-apercu__overlay span {
+      font-family: var(--font-titre);
+      font-size: 1.15rem;
+      color: var(--creme);
+      font-style: italic;
+    }
+
+    /* ── VALEURS ── */
+    .valeurs__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .valeur {
+      text-align: center;
+      padding: 48px 32px;
+    }
+    .valeur__icone {
+      width: 64px; height: 64px;
+      border: 1px solid var(--or);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      color: var(--or);
+    }
+    .valeur h3 { margin-bottom: 14px; font-size: 1.3rem; }
+    .valeur p { font-size: 0.92rem; line-height: 1.8; }
+
+    /* ── CTA BANDE ── */
+    .cta-bande {
+      background: var(--brun);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .cta-bande h2 { color: var(--creme); margin-bottom: 16px; }
+    .cta-bande p { color: rgba(245,240,230,0.65); margin-bottom: 40px; font-size: 1.05rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .cta-bande__btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .intro__grid { grid-template-columns: 1fr; gap: 48px; }
+      .intro__img-frame { display: none; }
+      .intro__text { padding-left: 0; }
+      .intro__img img { height: 360px; }
+      .galerie-apercu__grid { grid-template-columns: 1fr; }
+      .galerie-apercu__item:first-child { grid-row: span 1; height: 300px; }
+      .galerie-apercu__item { height: 240px; }
+      .valeurs__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">L'Atelier <span>du Peintre</span></a>
+        <div class="nav__links">
+          <a href="realisations.html">Réalisations</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html" class="btn btn--contour">Nous contacter</a>
+        </div>
+        <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav__mobile" id="mobileMenu">
+        <a href="realisations.html">Réalisations</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Nous contacter →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg" id="heroBg"></div>
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__eyebrow">Maître encadreur — Paris, le Marais</div>
+        <h1>L'art d'encadrer<br><em>ce qui vous touche</em></h1>
+        <p class="hero__sub">Depuis 1987, nous donnons une seconde vie aux œuvres qui vous sont chères. Chaque cadre est pensé, façonné et patiné à la main, avec la précision du geste artisanal.</p>
+        <div class="hero__cta">
+          <a href="realisations.html" class="btn btn--or">Découvrir nos réalisations</a>
+          <a href="contact.html" class="btn btn--blanc">Prendre rendez-vous</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      Défiler
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section section--blanc">
+    <div class="container">
+      <div class="intro__grid">
+        <div class="intro__img fade-up">
+          <div class="intro__img-frame"></div>
+          <img src="images/savoir-faire.jpg" alt="Encadreur à l'œuvre dans l'atelier" />
+        </div>
+        <div class="intro__text">
+          <div class="ornement fade-up"><span>Notre savoir-faire</span></div>
+          <h2 class="fade-up">Un métier ancien,<br>une passion vivante</h2>
+          <p class="fade-up fade-up--delay-1">Dans notre atelier du Marais, chaque encadrement est une conversation entre l'œuvre et son cadre. Nous choisissons nos baguettes chez des fournisseurs français et italiens, nos dorures à la feuille d'or véritable.</p>
+          <p class="fade-up fade-up--delay-2">Que ce soit pour un tableau de maître, une photographie de famille ou une affiche de cinéma, nous traitons chaque pièce avec la même attention et la même rigueur artisanale.</p>
+          <div class="intro__detail fade-up fade-up--delay-3">
+            <div class="intro__detail-item">
+              <strong>+35</strong>
+              <span>années d'expérience</span>
+            </div>
+            <div class="intro__detail-item">
+              <strong>+2400</strong>
+              <span>œuvres encadrées</span>
+            </div>
+            <div class="intro__detail-item">
+              <strong>100%</strong>
+              <span>fait main</span>
+            </div>
+            <div class="intro__detail-item">
+              <strong>Paris 3e</strong>
+              <span>dans le Marais</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE APERÇU -->
+  <section class="section section--creme">
+    <div class="container">
+      <div class="section__header fade-up">
+        <div class="ornement"><span>Galerie</span></div>
+        <h2>Quelques réalisations</h2>
+        <p>Chaque encadrement raconte une histoire. Voici quelques-unes des œuvres qui ont trouvé leur cadre dans notre atelier.</p>
+      </div>
+    </div>
+    <div class="galerie-apercu__grid fade-up">
+      <a href="realisations.html" class="galerie-apercu__item">
+        <img src="images/realisation-1.jpg" alt="Encadrement classique doré" />
+        <div class="galerie-apercu__overlay"><span>Style classique</span></div>
+      </a>
+      <a href="realisations.html" class="galerie-apercu__item">
+        <img src="images/realisation-3.jpg" alt="Encadrement galerie" />
+        <div class="galerie-apercu__overlay"><span>Accrochage galerie</span></div>
+      </a>
+      <a href="realisations.html" class="galerie-apercu__item">
+        <img src="images/realisation-5.jpg" alt="Encadrement moderne" />
+        <div class="galerie-apercu__overlay"><span>Style contemporain</span></div>
+      </a>
+    </div>
+    <div style="text-align:center; margin-top:48px" class="fade-up">
+      <a href="realisations.html" class="btn btn--contour">Voir toutes les réalisations →</a>
+    </div>
+  </section>
+
+  <!-- VALEURS -->
+  <section class="section section--blanc">
+    <div class="container">
+      <div class="section__header fade-up">
+        <div class="ornement"><span>Notre engagement</span></div>
+        <h2>Pourquoi nous faire confiance</h2>
+      </div>
+      <div class="valeurs__grid">
+        <div class="valeur fade-up fade-up--delay-1">
+          <div class="valeur__icone">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Matériaux nobles</h3>
+          <p>Baguettes françaises et italiennes, dorure à la feuille d'or 24 carats, passe-partout de conservation acidneutre.</p>
+        </div>
+        <div class="valeur fade-up fade-up--delay-2">
+          <div class="valeur__icone">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Délais respectés</h3>
+          <p>Nous nous engageons sur un délai et nous le tenons. Votre œuvre est prête quand nous l'avons annoncé, sans exception.</p>
+        </div>
+        <div class="valeur fade-up fade-up--delay-3">
+          <div class="valeur__icone">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Conseil personnalisé</h3>
+          <p>Nous prenons le temps de comprendre votre œuvre, votre intérieur et vos envies avant de proposer la solution la plus juste.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-bande">
+    <div class="container">
+      <div class="ornement fade-up" style="justify-content:center">
+        <span style="color:var(--or-clair)">Atelier</span>
+      </div>
+      <h2 class="fade-up">Votre œuvre mérite le meilleur cadre</h2>
+      <p class="fade-up fade-up--delay-1">Apportez-nous votre tableau, votre photo ou votre affiche. Nous vous accueillons du mardi au samedi, sans rendez-vous.</p>
+      <div class="cta-bande__btns fade-up fade-up--delay-2">
+        <a href="contact.html" class="btn btn--or">Nous contacter</a>
+        <a href="services.html" class="btn btn--blanc">Nos services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="index.html" class="nav__logo">L'Atelier <span style="color:var(--or-clair);font-style:italic">du Peintre</span></a>
+          <p>Maître encadreur depuis 1987. Encadrement sur-mesure, restauration et dorure à la feuille d'or. Au cœur du Marais, Paris 3e.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="realisations.html">Réalisations</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Informations</h4>
+          <ul>
+            <li><a href="#">24 rue de Bretagne, Paris 3e</a></li>
+            <li><a href="#">Mardi–Samedi 10h–19h</a></li>
+            <li><a href="mailto:atelier@atelierdupeintreparis.fr">atelier@atelierdupeintreparis.fr</a></li>
+            <li><a href="tel:+33142780534">+33 (0)1 42 78 05 34</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 L'Atelier du Peintre. Tous droits réservés.</span>
+        <span>Paris 3e — Le Marais</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+    // Hero bg ken burns
+    window.addEventListener('load', () => {
+      document.getElementById('heroBg').classList.add('loaded');
+    });
+    // Fade-up scroll
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+  <script src="effects.js"></script>
+</body>
+</html>

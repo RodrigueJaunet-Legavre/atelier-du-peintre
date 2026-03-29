@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Réalisations — L'Atelier du Peintre</title>
+  <meta name="description" content="Découvrez nos encadrements sur-mesure : styles classique, moderne et sur-mesure. Maître encadreur dans le Marais, Paris." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Filtres */
+    .filtres {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 56px;
+    }
+    .filtre-btn {
+      padding: 10px 24px;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      font-family: var(--font-corps);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--texte-2);
+      transition: var(--transition);
+    }
+    .filtre-btn:hover { border-color: var(--or); color: var(--or); }
+    .filtre-btn.active {
+      background: var(--or);
+      border-color: var(--or);
+      color: var(--blanc);
+    }
+
+    /* Grille */
+    .galerie__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .galerie__item {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.3s ease;
+    }
+    .galerie__item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .galerie__item.hidden {
+      display: none;
+    }
+    .galerie__item img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .galerie__item:hover img { transform: scale(1.04); }
+    .galerie__item__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,24,16,0.85) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .galerie__item:hover .galerie__item__overlay { opacity: 1; }
+    .galerie__item__overlay h3 {
+      color: var(--creme);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .galerie__item__overlay p {
+      color: rgba(245,240,230,0.7);
+      font-size: 0.82rem;
+    }
+    .galerie__tag {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: rgba(245,240,230,0.9);
+      color: var(--brun);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 100px;
+    }
+
+    /* Citation */
+    .citation {
+      background: var(--creme-fonce);
+      padding: 80px 0;
+      text-align: center;
+    }
+    .citation blockquote {
+      font-family: var(--font-titre);
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      font-style: italic;
+      color: var(--brun);
+      max-width: 700px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+    }
+    .citation cite {
+      font-size: 0.85rem;
+      color: var(--texte-3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .galerie__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .galerie__grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">L'Atelier <span>du Peintre</span></a>
+        <div class="nav__links">
+          <a href="realisations.html" class="active">Réalisations</a>
+          <a href="services.html">Services</a>
+          <a href="contact.html" class="btn btn--contour">Nous contacter</a>
+        </div>
+        <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav__mobile" id="mobileMenu">
+        <a href="realisations.html">Réalisations</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Nous contacter →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero fade-up">
+    <div class="container">
+      <div class="ornement"><span>Portfolio</span></div>
+      <h1>Nos réalisations</h1>
+      <p>Plus de 2 400 œuvres encadrées depuis 1987. Chacune portant la trace de notre soin et de notre passion.</p>
+    </div>
+  </div>
+
+  <section class="section section--creme">
+    <div class="container">
+      <div class="filtres fade-up">
+        <button class="filtre-btn active" data-filtre="tous">Tous</button>
+        <button class="filtre-btn" data-filtre="classique">Classique</button>
+        <button class="filtre-btn" data-filtre="moderne">Moderne</button>
+        <button class="filtre-btn" data-filtre="sur-mesure">Sur-mesure</button>
+      </div>
+
+      <div class="galerie__grid" id="galerie">
+
+        <div class="galerie__item fade-up" data-style="classique">
+          <img src="images/realisation-1.jpg" alt="Encadrement classique doré" />
+          <div class="galerie__tag">Classique</div>
+          <div class="galerie__item__overlay">
+            <h3>Huile sur toile, XIXe</h3>
+            <p>Baguette dorée à la feuille, passe-partout ivoire</p>
+          </div>
+        </div>
+
+        <div class="galerie__item fade-up fade-up--delay-1" data-style="moderne">
+          <img src="images/realisation-2.jpg" alt="Encadrement galerie contemporain" />
+          <div class="galerie__tag">Moderne</div>
+          <div class="galerie__item__overlay">
+            <h3>Photographie d'art</h3>
+            <p>Caisse américaine, baguette ébène mat</p>
+          </div>
+        </div>
+
+        <div class="galerie__item fade-up fade-up--delay-2" data-style="sur-mesure">
+          <img src="images/realisation-3.jpg" alt="Accrochage galerie sur-mesure" />
+          <div class="galerie__tag">Sur-mesure</div>
+          <div class="galerie__item__overlay">
+            <h3>Ensemble galerie</h3>
+            <p>Encadrements coordonnés pour espace dédié</p>
+          </div>
+        </div>
+
+        <div class="galerie__item fade-up" data-style="classique">
+          <img src="images/realisation-4.jpg" alt="Détail peinture encadrée" />
+          <div class="galerie__tag">Classique</div>
+          <div class="galerie__item__overlay">
+            <h3>Aquarelle botaniste</h3>
+            <p>Baguette sculptée patinée, verre anti-reflet</p>
+          </div>
+        </div>
+
+        <div class="galerie__item fade-up fade-up--delay-1" data-style="moderne">
+          <img src="images/realisation-5.jpg" alt="Encadrement moderne épuré" />
+          <div class="galerie__tag">Moderne</div>
+          <div class="galerie__item__overlay">
+            <h3>Affiche vintage encadrée</h3>
+            <p>Baguette aluminium brossé, passe-partout gris</p>
+          </div>
+        </div>
+
+        <div class="galerie__item fade-up fade-up--delay-2" data-style="sur-mesure">
+          <img src="images/realisation-6.jpg" alt="Cadre sur-mesure baguette" />
+          <div class="galerie__tag">Sur-mesure</div>
+          <div class="galerie__item__overlay">
+            <h3>Cadre bois brut sur-mesure</h3>
+            <p>Chêne massif raboté, finition cire naturelle</p>
+          </div>
+        </div>
+
+        <div class="galerie__item fade-up" data-style="classique">
+          <img src="images/realisation-7.jpg" alt="Cadre doré ancien restauré" />
+          <div class="galerie__tag">Classique</div>
+          <div class="galerie__item__overlay">
+            <h3>Cadre doré restauré</h3>
+            <p>Restauration et repolissage à la feuille d'or 24k</p>
+          </div>
+        </div>
+
+        <div class="galerie__item fade-up fade-up--delay-1" data-style="sur-mesure">
+          <img src="images/realisation-8.jpg" alt="Collection de cadres anciens" />
+          <div class="galerie__tag">Sur-mesure</div>
+          <div class="galerie__item__overlay">
+            <h3>Collection de cadres</h3>
+            <p>Assortiment harmonieux pour couloir et salon</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="citation">
+    <div class="container">
+      <blockquote class="fade-up">
+        « Un cadre ne doit pas éclipser l'œuvre — il doit la révéler, la soutenir, lui donner sa juste place dans le monde. »
+      </blockquote>
+      <cite class="fade-up fade-up--delay-1">— Jean-Pierre Moreau, fondateur de l'Atelier du Peintre</cite>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="index.html" class="nav__logo">L'Atelier <span style="color:var(--or-clair);font-style:italic">du Peintre</span></a>
+          <p>Maître encadreur depuis 1987. Encadrement sur-mesure, restauration et dorure à la feuille d'or. Au cœur du Marais, Paris 3e.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="realisations.html">Réalisations</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Informations</h4>
+          <ul>
+            <li><a href="#">24 rue de Bretagne, Paris 3e</a></li>
+            <li><a href="#">Mardi–Samedi 10h–19h</a></li>
+            <li><a href="mailto:atelier@atelierdupeintreparis.fr">atelier@atelierdupeintreparis.fr</a></li>
+            <li><a href="tel:+33142780534">+33 (0)1 42 78 05 34</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 L'Atelier du Peintre. Tous droits réservés.</span>
+        <span>Paris 3e — Le Marais</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+    // Filtres
+    document.querySelectorAll('.filtre-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filtre-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filtre = btn.dataset.filtre;
+        document.querySelectorAll('.galerie__item').forEach(item => {
+          if (filtre === 'tous' || item.dataset.style === filtre) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+    // Fade-up
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+  <script src="effects.js"></script>
+</body>
+</html>

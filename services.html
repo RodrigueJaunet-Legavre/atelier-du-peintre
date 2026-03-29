@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — L'Atelier du Peintre</title>
+  <meta name="description" content="Encadrement sur-mesure, restauration de cadres anciens, conseil déco, vitrage anti-reflet. Maître encadreur Paris Marais." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Services grid */
+    .services__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px 80px;
+      align-items: start;
+    }
+    .service-bloc {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .service-bloc__img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.4s ease;
+    }
+    .service-bloc:hover .service-bloc__img { transform: scale(1.02); overflow: hidden; }
+    .service-bloc__num {
+      font-family: var(--font-titre);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--or-pale);
+      line-height: 1;
+      margin-bottom: -8px;
+    }
+    .service-bloc h3 {
+      font-size: 1.6rem;
+      margin-bottom: 14px;
+      color: var(--brun);
+    }
+    .service-bloc p {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+    .service-bloc__detail {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .service-bloc__detail li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--texte-2);
+    }
+    .service-bloc__detail li::before {
+      content: '—';
+      color: var(--or);
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    /* Tarifs */
+    .tarifs {
+      background: var(--creme-fonce);
+      padding: 80px 0;
+    }
+    .tarifs__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .tarif-card {
+      background: var(--blanc);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      border: 1px solid var(--border);
+      text-align: center;
+      transition: var(--transition);
+    }
+    .tarif-card:hover {
+      border-color: var(--or);
+      box-shadow: var(--shadow-lg);
+    }
+    .tarif-card--vedette {
+      border-color: var(--or);
+      box-shadow: 0 0 0 1px var(--or), var(--shadow);
+      position: relative;
+    }
+    .tarif-card--vedette::before {
+      content: 'Le plus demandé';
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--or);
+      color: var(--blanc);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .tarif-card h3 { margin-bottom: 8px; }
+    .tarif-card__prix {
+      font-family: var(--font-titre);
+      font-size: 2.8rem;
+      color: var(--or);
+      font-weight: 400;
+      line-height: 1;
+      margin: 20px 0 4px;
+    }
+    .tarif-card__prix span { font-size: 1rem; color: var(--texte-3); }
+    .tarif-card__sous {
+      font-size: 0.78rem;
+      color: var(--texte-3);
+      margin-bottom: 28px;
+    }
+    .tarif-card ul { text-align: left; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+    .tarif-card ul li {
+      font-size: 0.85rem;
+      color: var(--texte-2);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .tarif-card ul li::before { content: '✓'; color: var(--or); font-weight: 700; flex-shrink: 0; }
+
+    /* Processus */
+    .processus {
+      padding: 80px 0;
+      background: var(--blanc);
+    }
+    .processus__steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+      position: relative;
+    }
+    .processus__steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: calc(12.5%);
+      right: calc(12.5%);
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--or), transparent);
+    }
+    .step {
+      text-align: center;
+      padding: 0 16px;
+    }
+    .step__num {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid var(--or);
+      background: var(--blanc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-family: var(--font-titre);
+      font-size: 1.4rem;
+      color: var(--or);
+      position: relative;
+      z-index: 1;
+    }
+    .step h4 { margin-bottom: 10px; font-size: 1rem; }
+    .step p { font-size: 0.85rem; line-height: 1.7; }
+
+    @media (max-width: 900px) {
+      .services__grid { grid-template-columns: 1fr; gap: 48px; }
+      .tarifs__grid { grid-template-columns: 1fr; max-width: 420px; margin-left: auto; margin-right: auto; }
+      .processus__steps { grid-template-columns: 1fr 1fr; }
+      .processus__steps::before { display: none; }
+    }
+    @media (max-width: 600px) {
+      .processus__steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="index.html" class="nav__logo">L'Atelier <span>du Peintre</span></a>
+        <div class="nav__links">
+          <a href="realisations.html">Réalisations</a>
+          <a href="services.html" class="active">Services</a>
+          <a href="contact.html" class="btn btn--contour">Nous contacter</a>
+        </div>
+        <button class="nav__hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="nav__mobile" id="mobileMenu">
+        <a href="realisations.html">Réalisations</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Nous contacter →</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero fade-up">
+    <div class="container">
+      <div class="ornement"><span>Prestations</span></div>
+      <h1>Nos services</h1>
+      <p>Du cadre neuf au cadre restauré, du simple passe-partout à l'ensemble sur-mesure — nous avons une réponse pour chaque besoin.</p>
+    </div>
+  </div>
+
+  <section class="section section--blanc">
+    <div class="container">
+      <div class="services__grid">
+
+        <div class="service-bloc fade-up">
+          <div class="service-bloc__num">01</div>
+          <img class="service-bloc__img" src="images/service-encadrement.jpg" alt="Encadrement sur-mesure" />
+          <h3>Encadrement sur-mesure</h3>
+          <p>Notre cœur de métier. Nous sélectionnons avec vous la baguette, la couleur, la matière et le passe-partout qui sublimeront votre œuvre. Toutes les dimensions, tous les supports.</p>
+          <ul class="service-bloc__detail">
+            <li>Huiles, aquarelles, pastels, gravures</li>
+            <li>Photographies et tirages numériques</li>
+            <li>Affiches, diplômes, documents anciens</li>
+            <li>Objets tridimensionnels et souvenirs</li>
+          </ul>
+        </div>
+
+        <div class="service-bloc fade-up fade-up--delay-1">
+          <div class="service-bloc__num">02</div>
+          <img class="service-bloc__img" src="images/service-restauration.jpg" alt="Restauration de cadres anciens" />
+          <h3>Restauration de cadres anciens</h3>
+          <p>Votre cadre ancien est ébréché, sa dorure ternie ou son bois fendu ? Nous restaurons les cadres à l'ancienne, dans le respect des techniques traditionnelles et des matériaux d'origine.</p>
+          <ul class="service-bloc__detail">
+            <li>Repolissage et redorure à la feuille d'or 24k</li>
+            <li>Consolidation des moulures et du bois</li>
+            <li>Retouches de patine et de couleur</li>
+            <li>Conservation préventive</li>
+          </ul>
+        </div>
+
+        <div class="service-bloc fade-up">
+          <div class="service-bloc__num">03</div>
+          <img class="service-bloc__img" src="images/service-conseil.jpg" alt="Conseil en décoration" />
+          <h3>Conseil en décoration</h3>
+          <p>Au-delà du cadre, nous vous aidons à penser l'accrochage, l'harmonie des ensembles, la mise en scène de vos collections. Un regard extérieur professionnel, bienveillant et gratuit.</p>
+          <ul class="service-bloc__detail">
+            <li>Composition murale et accrochage</li>
+            <li>Harmonisation des cadres entre eux</li>
+            <li>Conseil couleur et éclairage</li>
+            <li>Visite à domicile sur demande</li>
+          </ul>
+        </div>
+
+        <div class="service-bloc fade-up fade-up--delay-1">
+          <div class="service-bloc__num">04</div>
+          <img class="service-bloc__img" src="images/service-vitrage.jpg" alt="Vitrage anti-reflet" />
+          <h3>Vitrage anti-reflet</h3>
+          <p>Pour les œuvres fragiles ou les espaces fortement éclairés, nous proposons des verres de conservation qui bloquent les UV et éliminent les reflets sans altérer la lisibilité de l'œuvre.</p>
+          <ul class="service-bloc__detail">
+            <li>Verre anti-reflet standard</li>
+            <li>Verre Museum anti-UV 99%</li>
+            <li>Plexiglas léger pour grands formats</li>
+            <li>Pose et remplacement à l'atelier</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSUS -->
+  <section class="processus">
+    <div class="container">
+      <div class="section__header fade-up">
+        <div class="ornement"><span>Comment ça se passe</span></div>
+        <h2>De la commande à la livraison</h2>
+        <p>Un processus simple et transparent, pensé pour mettre votre œuvre en valeur sans stress.</p>
+      </div>
+      <div class="processus__steps">
+        <div class="step fade-up">
+          <div class="step__num">I</div>
+          <h4>Consultation</h4>
+          <p>Vous apportez votre œuvre. Nous discutons ensemble de vos envies, de votre intérieur et du rendu final souhaité.</p>
+        </div>
+        <div class="step fade-up fade-up--delay-1">
+          <div class="step__num">II</div>
+          <h4>Devis</h4>
+          <p>Nous vous proposons plusieurs options avec un devis détaillé et sans engagement. Aucune surprise sur la facture finale.</p>
+        </div>
+        <div class="step fade-up fade-up--delay-2">
+          <div class="step__num">III</div>
+          <h4>Réalisation</h4>
+          <p>Nos artisans confectionnent votre encadrement à la main dans notre atelier du Marais, avec soin et précision.</p>
+        </div>
+        <div class="step fade-up fade-up--delay-3">
+          <div class="step__num">IV</div>
+          <h4>Remise</h4>
+          <p>Votre œuvre est prête au délai convenu. Vous la récupérez à l'atelier ou nous organisons une livraison à domicile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-bande">
+    <div class="container">
+      <h2 class="fade-up">Prêt à encadrer votre œuvre ?</h2>
+      <p class="fade-up fade-up--delay-1">Venez nous rendre visite au 24 rue de Bretagne, Paris 3e. Aucun rendez-vous nécessaire du mardi au samedi.</p>
+      <div class="cta-bande__btns fade-up fade-up--delay-2">
+        <a href="contact.html" class="btn btn--or">Prendre contact</a>
+        <a href="realisations.html" class="btn btn--blanc">Voir nos réalisations</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="index.html" class="nav__logo">L'Atelier <span style="color:var(--or-clair);font-style:italic">du Peintre</span></a>
+          <p>Maître encadreur depuis 1987. Encadrement sur-mesure, restauration et dorure à la feuille d'or. Au cœur du Marais, Paris 3e.</p>
+        </div>
+        <div class="footer__col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="realisations.html">Réalisations</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Informations</h4>
+          <ul>
+            <li><a href="#">24 rue de Bretagne, Paris 3e</a></li>
+            <li><a href="#">Mardi–Samedi 10h–19h</a></li>
+            <li><a href="mailto:atelier@atelierdupeintreparis.fr">atelier@atelierdupeintreparis.fr</a></li>
+            <li><a href="tel:+33142780534">+33 (0)1 42 78 05 34</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 L'Atelier du Peintre. Tous droits réservés.</span>
+        <span>Paris 3e — Le Marais</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+  <script src="effects.js"></script>
+</body>
+</html>
